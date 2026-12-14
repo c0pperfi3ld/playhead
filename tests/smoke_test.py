@@ -373,6 +373,11 @@ def main() -> int:
         check("QSettings identity renamed",
               (M.APP_ORG, M.APP_APP) == ("Playhead", "Playhead"),
               f"({M.APP_ORG}, {M.APP_APP})")
+        from PyQt6.QtCore import QSettings as _QS
+        _new = _QS(M.APP_ORG, M.APP_APP)
+        check("legacy UI preferences migrated",
+              _new.value("migrated_from_legacy", "") == "1",
+              f"(flag={_new.value('migrated_from_legacy', None)!r})")
         stale = [t for t in ("lux_", "MovieHQ_GUI", "MovieHQMainGUI") if t in src]
         check("no stale module/class names in the entry point", not stale, f"({stale})")
         n_legacy = src.count("GodsEye")
