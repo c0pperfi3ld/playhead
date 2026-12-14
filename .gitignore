@@ -1,0 +1,69 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.benchmarks/
+*.egg-info/
+
+# ── Build artefacts ──
+build/
+dist/
+*.spec.bak
+
+# ── Secrets: never publish, whatever the file is called ──
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+*.key
+credentials.json
+secrets.json
+
+# ── Runtime vault: personal data, never published ──
+# filekey.key (and the encrypted_names.json it unlocks), history.txt, the
+# watch-history/timecode databases, the explicit-content keyword and video
+# lists, the settings file and every cache. The app recreates whatever it
+# needs under Vault/ on first run, so a clone does not need any of it.
+Vault/
+
+# ── Personal media ──
+# Screenshots of the videos watched: the file name *is* the video title.
+images/screenshots/
+images/thumbnails/
+# images/timecode.png is not a template: the tracker grabs that screen region
+# live (playhead.py: pyautogui.screenshot(region=...)) and OCRs it, so whatever
+# is in the file when it is committed is a capture of the user's own screen.
+images/timecode.png
+media/*.mp4
+media/*.mkv
+media/*.avi
+media/*.webm
+
+# ── Vendored third-party / non-app tooling ──
+Sublime Merge/
+RAT/
+Exam/
+GUI/
+Package Manager/
+PyOutput/
+Rich_terminal_emulator/
+
+# ── Source snapshots written by tools/backup_app.py ──
+Backup/
+
+# ── Editors, local environment, per-machine config ──
+.idea/
+.vscode/
+.venv/
+venv/
+paths.json
+*.log
+temp_*.txt
+
+# ── Local review renders ──
+mockups/shot_*.png

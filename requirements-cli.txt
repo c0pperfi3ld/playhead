@@ -1,0 +1,22 @@
+# Optional packages used by the CLI side of the repo (hq.py / masterlib.py) and
+# by older tooling. The GUI does not need any of these.
+#
+# NOTE: masterlib.py cannot currently be imported at all — it requires three
+# local modules (printer_, read_write, thread_process) that are not in this
+# repository, so hq.py and every masterlib helper are non-functional. See
+# IMPROVEMENTS.md. Installing these packages will not fix that.
+
+colorama>=0.4.6
+GPUtil>=1.4.0
+tqdm>=4.70.1
+prettytable>=3.18.0
+tabulate>=0.10.0
+ping3>=5.1.6
+num2words>=0.5.14
+Deprecated>=3.0.0
+pywinauto>=0.6.9
+pytube>=15.0.0
+rich>=15.0.0
+climage>=0.2.2
+term-image>=0.7.2 ; python_version < "3.14"
+gpiozero>=2.0.1  # Raspberry Pi only; harmless but unused on Windows

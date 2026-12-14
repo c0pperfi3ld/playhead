@@ -1,0 +1,30 @@
+# Runtime dependencies for the Playhead desktop app (playhead.py).
+# CLI-only / masterlib-only packages live in requirements-cli.txt.
+# The original combined list is preserved at
+# Backup/backup_20261107_193206/attic/requirements.original.txt
+
+PyQt6>=6.11.0
+
+# Thumbnail sidecars (playhead_thumbs.py) and screenshot OCR
+Pillow>=9.1
+pytesseract>=0.3.13
+
+# Active-window tracking + input
+PyAutoGUI>=0.9.54
+PyDirectInput>=1.0.4
+keyboard>=0.13.5
+pynput>=1.8.2
+pyperclip>=1.11.0
+pywin32>=312
+WMI>=1.5.1
+
+# File / media helpers
+Send2Trash>=2.1.0
+get-video-properties>=0.1.1
+cryptography>=50.0.0
+requests>=2.34.0
+
+# Resolution / duration / fps probing (playhead_meta.py). Optional in the sense that
+# the app still runs without it, but the Details sheet and the duration line on
+# every card lose their values, so the installer pulls it in on purpose.
+opencv-python>=4.8
