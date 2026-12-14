@@ -392,8 +392,9 @@ def main() -> int:
               "'playhead.py'" in open(os.path.join(ROOT, "playhead.spec"), encoding="utf-8").read())
         readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
         check("docs carry no absolute interpreter path", "Python314" not in readme)
-        check("old filename in docs only as the rename note",
-              readme.count("MovieHQ_GUI") == 1)
+        check("docs never point at the old entry point or modules",
+              "MovieHQ_GUI.py" not in readme and "lux_" not in readme)
+        check("docs document the current entry point", "playhead.py" in readme)
         import glob
         personal = []
         for _f in (glob.glob(os.path.join(ROOT, "*.py")) + glob.glob(os.path.join(ROOT, "*.md"))
