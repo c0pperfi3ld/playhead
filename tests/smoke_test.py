@@ -10,6 +10,7 @@ Run:  python tests/smoke_test.py            (offscreen, exits 0/1)
 
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -393,6 +394,16 @@ def main() -> int:
         check("docs carry no absolute interpreter path", "Python314" not in readme)
         check("old filename in docs only as the rename note",
               readme.count("MovieHQ_GUI") == 1)
+        import glob
+        personal = []
+        for _f in (glob.glob(os.path.join(ROOT, "*.py")) + glob.glob(os.path.join(ROOT, "*.md"))
+                   + glob.glob(os.path.join(ROOT, "tools", "*.py"))
+                   + glob.glob(os.path.join(ROOT, "tests", "*.py"))
+                   + glob.glob(os.path.join(ROOT, "run.bat"))):
+            with open(_f, encoding="utf-8", errors="ignore") as _fh:
+                if re.search(r"C:\\\\Users\\\\", _fh.read(), re.IGNORECASE):
+                    personal.append(os.path.relpath(_f, ROOT))
+        check("published source carries no C:/Users/<name> path", not personal, f"({personal})")
     except Exception:
         failures.append("identity checks raised: " + traceback.format_exc(limit=4))
 

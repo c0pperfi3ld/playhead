@@ -1,6 +1,6 @@
 
 
-# C:\Users\miraj\AppData\Local\Programs\Python\Python313
+# %LOCALAPPDATA%\Programs\Python\Python313
 import re
 
 from printer_ import *  # custom printing library
@@ -2493,7 +2493,7 @@ class MANUAL_FILE_HANDLER:
                 p(f'{e} Occured')
 
 def manual_file_handler():
-    _path = r'C:\Users\miraj\Downloads'
+    _path = r'~\Downloads'
     array = [i for i in os.listdir(_path) if os.path.isdir(f'{_path}\\{i}')]
 
     _menu = MENU('', array)
@@ -2717,13 +2717,13 @@ def download_data_monitor():
     _menu.display()
     idx = _menu.default
     '''got the selected index'''
-    #_default_dir = r'C:\Users\miraj\Downloads'
+    #_default_dir = r'~\Downloads'
     _default_dir = _store[idx][1]
     _default_date = str(datetime.today()).split(' ')[0]
     _user = prompt(f'[bright_red on bright_white i b reverse]'
                    f' Year - Month - Day - {_default_date} >>> [/] ')
     _today = _user if _user not in ['',' '] else _default_date
-    #_pp = r'C:\Users\miraj\Downloads'
+    #_pp = r'~\Downloads'
     _store = FILE_MANAGER(_default_dir).file_info
     '''Already sorted by file size'''
     _total_size = 0
@@ -2819,8 +2819,8 @@ def log_browser():
 
 """Usually for a large file, specially games"""
 def move_n_link():
-    # robocopy r"E:\FIFA 23" "C:\Users\miraj\Downloads\FIFA 23" /sec /move /e
-    # mklink r"E:\FIFA 23" "C:\Users\miraj\Downloads\FIFA 23" /j
+    # robocopy r"E:\FIFA 23" "~\Downloads\FIFA 23" /sec /move /e
+    # mklink r"E:\FIFA 23" "~\Downloads\FIFA 23" /j
     project_printer('TRANSFER BIG FILES AND LINK')
     _src = prompt('Enter the source >>> ', LGREEN)
     _dst = prompt('Enter the destination >>> ', LCYAN)

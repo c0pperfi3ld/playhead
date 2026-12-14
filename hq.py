@@ -17,7 +17,7 @@ store = [
     ['Video Remover From Json','video_removal_from_json()'],
     ['Cleanup Logs','cleanupLogs(True)'], # have to schedule for next startup clean
     ['Youtube Shorts','youtube_shorts()'],
-    #['Danger','FILE_MANAGER("C:/Users/miraj/Downloads").move_to_safe()'],
+    #['Danger','FILE_MANAGER("~/Downloads").move_to_safe()'],
     #['🤑🤑🤑  ',f'{LOCAL}\\quotex_money_manager.py'],
     #['Code Vault','CODE_VAULT()'],
     ['Transfer Protocol','transfer_protocol()'],
@@ -288,7 +288,7 @@ def cleanupLogs(startup_:False) -> None:
             checkPreviousScreenshotDirSize = get_dir_size(screenshotFolder, 'mb')
             """Check current directory size to use later in the future, after deleting the unused"""
 
-            #testFile = r'C:\Users\miraj\OneDrive\Desktop\fresh.json'
+            #testFile = r'~\OneDrive\Desktop\fresh.json'
             """The test file before applying it to the real one, in case something goes wrong"""
             testFile = ssPath # but here assign it to the real ones
 
